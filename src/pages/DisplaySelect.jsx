@@ -11,16 +11,19 @@ export default function DisplaySelect() {
     setRole(selectedRole);
     localStorage.setItem(`dc-volley-role-${gameCode}`, selectedRole);
 
-    // Navigate to appropriate screen
+    const q = gameCode ? `?code=${encodeURIComponent(gameCode)}` : '';
     switch (selectedRole) {
       case 'scoreboard':
-        navigate('/scoreboard');
+        navigate(`/scoreboard${q}`);
         break;
       case 'referee':
         navigate('/referee');
         break;
       case 'lineup':
-        navigate('/lineup');
+        navigate(`/lineup${q}`);
+        break;
+      case 'broadcast':
+        navigate(`/broadcast${q}`);
         break;
       default:
         break;
@@ -59,6 +62,15 @@ export default function DisplaySelect() {
             <div className="display-option-icon">👥</div>
             <div className="display-option-title">Lineup Display</div>
             <div className="display-option-desc">Player Positions - Read Only</div>
+          </button>
+
+          <button
+            className="display-option-btn"
+            onClick={() => handleSelectRole('broadcast')}
+          >
+            <div className="display-option-icon">📡</div>
+            <div className="display-option-title">Broadcast Overlay</div>
+            <div className="display-option-desc">Chroma-key score bug for stream / OBS</div>
           </button>
         </div>
 

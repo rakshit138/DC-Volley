@@ -10,6 +10,7 @@ import Home from './pages/Home';
 import GameSetup from './pages/GameSetup';
 import DisplaySelect from './pages/DisplaySelect';
 import Scoreboard from './pages/Scoreboard';
+import Broadcast from './pages/Broadcast';
 import RefereePanel from './pages/RefereePanel';
 import Lineup from './pages/Lineup';
 import './App.css';
@@ -36,6 +37,7 @@ function App() {
             <Route path="/" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/scoreboard" element={<Scoreboard />} />
+            <Route path="/broadcast" element={<Broadcast />} />
             <Route path="/lineup" element={<Lineup />} />
             <Route element={<ProtectedRoute />}>
               <Route path="/home" element={<Home />} />

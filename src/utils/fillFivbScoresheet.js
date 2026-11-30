@@ -693,9 +693,15 @@ export async function fillFIVBScoresheet(templateBytes, gameData, PDFLib) {
   T(officialName('ref2'), 100, 260.3, 8.5, true);
   T(officialName('scorer'), 100, 265.4, 8.5, true);
   T(officialName('assistScorer'), 100, 271.3, 8.5, true);
-  // Team Captain signatures in the approval bottom row (A ... Team Captains ... B)
-  await SIG(sigs.captainSignA2 || sigs.captainSignA1, 96, 282.6, 42, 5.6);
-  await SIG(sigs.captainSignB2 || sigs.captainSignB1, 176, 282.6, 42, 5.6);
+  // Line Judges 2x2 around the printed "Line Judges" label (rows 272.5–283.8)
+  // 1 top-left, 2 top-right, 3 bottom-left, 4 bottom-right
+  T(String(officialName('linesman1')).slice(0, 28), 83.5, 276.5, 6.5);
+  T(String(officialName('linesman2')).slice(0, 28), 174.2, 276.5, 6.5);
+  T(String(officialName('linesman3')).slice(0, 28), 83.5, 282.1, 6.5);
+  T(String(officialName('linesman4')).slice(0, 28), 174.2, 282.1, 6.5);
+  // Team Captain signatures: bottom approval row 283.8–289.5 (A left, B right)
+  await SIG(sigs.captainSignA2 || sigs.captainSignA1, 86, 284.3, 62, 4.8);
+  await SIG(sigs.captainSignB2 || sigs.captainSignB1, 174, 284.3, 62, 4.8);
   await SIG(sigs.firstRefSign,    210, 250.4, 26, 4.6);
   await SIG(sigs.secondRefSign,   210, 256.2, 26, 4.6);
   await SIG(sigs.scorerSign,      210, 261.8, 26, 4.2);
@@ -728,8 +734,7 @@ export async function fillFIVBScoresheet(templateBytes, gameData, PDFLib) {
   const additionalOfficials = [
     ['MS', officialName('matchSupervisor')], ['MC', officialName('matchCommissioner')],
     ['R3', officialName('thirdReferee')], ['CR', officialName('challengeReferee')],
-    ['SR', officialName('substituteReferee')], ['L1', officialName('linesman1')],
-    ['L2', officialName('linesman2')], ['L3', officialName('linesman3')], ['L4', officialName('linesman4')]
+    ['SR', officialName('substituteReferee')]
   ].filter(([, name]) => name).map(([role, name]) => `${role}: ${name}`).join('  |  ');
   const rem = [gameData.remarks || '', additionalOfficials ? `Officials — ${additionalOfficials}` : ''].filter(Boolean).join('  |  ');
   if (rem) {
