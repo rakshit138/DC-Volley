@@ -447,11 +447,11 @@
 .referee-court-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(min-content, 1fr));
   gap: 8px;
   width: 100%;
-  height: 100%;
-  min-height: 0;
+  height: auto;
+  min-height: 100%;
   position: relative;
   z-index: 1;
   background-image: linear-gradient(to right, transparent calc(50% - 1.5px), #fdfdfd calc(50% - 1.5px), #fdfdfd calc(50% + 1.5px), transparent calc(50% + 1.5px));
@@ -541,22 +541,37 @@
   color: #f0e0f5;
 }
 
+.referee-court-pos.has-libero-tag {
+  padding: 4px 4px 22px;
+  gap: 2px;
+}
+
+.referee-court-pos.has-libero-tag .referee-pos-jersey {
+  font-size: clamp(16px, 2vw, 28px);
+}
+
 .referee-libero-replaced-tag {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
   background: #ffe08a;
   color: #000;
   border-radius: 4px;
   display: block;
-  max-width: 100%;
+  max-width: none;
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 2px 5px;
-  font-size: clamp(11px, 1.3vw, 14px);
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
+  text-align: center;
 }
 
 .referee-pos-label {
+  flex: 0 0 auto;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -585,6 +600,7 @@
 }
 
 .referee-pos-player {
+  flex: 0 0 auto;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1458,7 +1474,7 @@
 .referee-court-visual,
 .referee-court-controls { width: 100%; max-width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; box-sizing: border-box; }
 .referee-court-header { border-color: rgba(110,170,255,.16); }
-.referee-court-visual { height: 100%; min-height: clamp(280px, 42vh, 640px); justify-self: stretch; }
+.referee-court-visual { height: auto; min-height: clamp(280px, 42vh, 640px); justify-self: stretch; }
 .referee-court-container:first-of-type .referee-court-visual { border-right: none; border-radius: 8px 0 0 8px; }
 .referee-court-container:last-of-type .referee-court-visual { border-left: none; border-radius: 0 8px 8px 0; }
 .referee-court-controls { padding: 10px 12px; border-color: rgba(110,170,255,.16); border-radius: 0 0 12px 12px; }

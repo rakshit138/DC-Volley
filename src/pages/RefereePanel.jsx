@@ -268,7 +268,7 @@ function CourtGrid({ team, side, teamName, lineup, serving, liberoJerseys, liber
         return (
           <div
             key={pos}
-            className={`referee-court-pos ${isFrontRow ? 'front-row' : 'back-row'} ${isServer ? 'server' : ''} ${isLibero ? 'libero-on-court' : ''}`}
+            className={`referee-court-pos ${isFrontRow ? 'front-row' : 'back-row'} ${isServer ? 'server' : ''} ${isLibero ? 'libero-on-court' : ''} ${replacedJersey ? 'has-libero-tag' : ''}`}
           >
             <span className="referee-pos-label">{POS_LABELS[pos]}</span>
             <span className="referee-pos-player">{jersey != null ? teamAbbreviation(teamName) : '-'}</span>
