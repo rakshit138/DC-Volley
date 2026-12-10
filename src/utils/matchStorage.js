@@ -59,7 +59,8 @@ export function saveMatch(gameData) {
       challengeSystem: gameData.challengeSystem || null,
       coachLineupsBySet: gameData.coachLineupsBySet || {},
       coachLineupLockedA: gameData.coachLineupLockedA || false,
-      coachLineupLockedB: gameData.coachLineupLockedB || false
+      coachLineupLockedB: gameData.coachLineupLockedB || false,
+      ...(typeof gameData.scorerPasscode === 'string' ? { scorerPasscode: gameData.scorerPasscode } : {})
     }
   };
 
@@ -157,6 +158,7 @@ export function loadMatch(file) {
           coachLineupsBySet: gameData.coachLineupsBySet || {},
           coachLineupLockedA: gameData.coachLineupLockedA || false,
           coachLineupLockedB: gameData.coachLineupLockedB || false,
+          ...(typeof gameData.scorerPasscode === 'string' ? { scorerPasscode: gameData.scorerPasscode } : {}),
           
           // Timestamps
           createdAt: gameData.startTime ? new Date(gameData.startTime) : new Date(),

@@ -1,0 +1,105 @@
+.passcode-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 10, 24, 0.88);
+}
+
+.passcode-modal {
+  width: min(440px, 100%);
+  background: #16213e;
+  border: 3px solid #533483;
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.passcode-modal-title {
+  margin: 0 0 12px;
+  color: #e94560;
+  font-size: 26px;
+}
+
+.passcode-modal-message {
+  margin: 0 0 18px;
+  color: #d7e3f4;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.passcode-modal-code {
+  margin: 8px 0 22px;
+  color: #ffd600;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.passcode-modal-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 2px solid #00d9ff;
+  background: #0f3460;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+.passcode-modal-error {
+  min-height: 1.3em;
+  margin: 8px 0 0;
+  color: #ff8a80;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.passcode-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.passcode-modal-ok,
+.passcode-modal-cancel {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.passcode-modal-ok {
+  background: #00d9ff;
+  color: #041018;
+}
+
+.passcode-modal-cancel {
+  background: #334155;
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .passcode-modal-code {
+    font-size: 40px;
+    letter-spacing: 4px;
+  }
+
+  .passcode-modal-input {
+    font-size: 26px;
+    letter-spacing: 4px;
+  }
+}

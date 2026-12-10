@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
+import TimeoutBanner from '../components/TimeoutBanner';
 import './Scoreboard.css';
 
 const ROM = ['i', 'ii', 'iii', 'iv', 'v'];
@@ -280,6 +281,7 @@ export default function Scoreboard() {
 
         <footer className="sb-footer">DC_Volley © 2025 &nbsp;|&nbsp; India&apos;s First Volleyball eScoring App</footer>
       </div>
+      <TimeoutBanner gameData={gameData} />
     </div>
   );
 }

@@ -312,16 +312,18 @@
 .referee-courts {
   display: grid;
   /* Reserve a readable center lane for the rally control instead of squeezing it between the court halves. */
-  grid-template-columns: minmax(0, 1fr) 116px minmax(0, 1fr);
-  grid-template-rows: auto minmax(190px, 1fr) auto;
-  align-content: center;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  grid-template-rows: auto minmax(300px, 1fr) auto;
+  align-content: stretch;
+  align-items: stretch;
+  justify-items: stretch;
+  justify-content: stretch;
   flex: 1;
   background: #1f52a0;
   border-radius: 16px;
-  padding: 10px 16px 8px;
+  padding: 12px 14px 10px;
   min-height: 0;
-  overflow: hidden;
+  overflow: auto;
   container-type: size;
   position: relative;
 }
@@ -344,8 +346,11 @@
 
 .referee-court-header {
   grid-row: 1;
-  width: 75%;
-  justify-self: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+  box-sizing: border-box;
   background: linear-gradient(180deg, rgba(16,30,58,0.92), rgba(11,21,42,0.92));
   padding: 7px 10px;
   border: 1px solid rgba(148, 178, 216, 0.25);
@@ -356,12 +361,14 @@
 
 .referee-court-name {
   color: #00e0ff;
-  font-size: 14px;
+  font-size: clamp(15px, 1.5vw, 20px);
   font-weight: 900;
   text-align: center;
   margin-bottom: 4px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .referee-court-title-row {
@@ -397,14 +404,14 @@
 }
 
 .referee-stat-label {
-  font-size: 8px;
+  font-size: 12px;
   color: #9fb3c8;
   display: block;
   letter-spacing: 1px;
 }
 
 .referee-stat-val {
-  font-size: 13px;
+  font-size: 18px;
   color: #fff;
   font-weight: 800;
   display: block;
@@ -414,18 +421,22 @@
 .referee-court-visual {
   grid-row: 2;
   position: relative;
-  width: 75%;
-  justify-self: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+  align-self: stretch;
+  box-sizing: border-box;
   background: #e8944a;
   border: 3px solid #fdfdfd;
-  padding: 10px;
+  padding: 12px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   box-shadow: 0 18px 40px rgba(0,0,0,0.45);
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
+  height: 100%;
+  min-height: clamp(280px, 42vh, 640px);
+  overflow: visible;
 }
 
 .referee-court-container:first-of-type .referee-court-visual,
@@ -437,9 +448,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: 0;
+  gap: 8px;
   width: 100%;
   height: 100%;
+  min-height: 0;
   position: relative;
   z-index: 1;
   background-image: linear-gradient(to right, transparent calc(50% - 1.5px), #fdfdfd calc(50% - 1.5px), #fdfdfd calc(50% + 1.5px), transparent calc(50% + 1.5px));
@@ -458,25 +470,27 @@
 .referee-court-pos {
   background: #8b929c;
   border: 2px solid #cfe0ee;
-  border-radius: 14px;
-  padding: 4px;
+  border-radius: 16px;
+  padding: 8px 6px;
   text-align: center;
   min-height: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   position: relative;
-  width: 88%;
-  height: 98%;
-  margin: auto;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   overflow: visible;
   transition: transform .15s, background .15s;
   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
-.referee-court-grid--B .referee-court-pos { background: #707b30; }
+.referee-court-pos.back-row { background: #8b929c; }
+.referee-court-pos.front-row { background: #707b30; }
 .referee-court-pos:hover { filter: brightness(1.08); z-index: 2; }
 
 .referee-court-pos.server {
@@ -535,8 +549,8 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 1px 3px;
-  font-size: clamp(8px, 1.5cqh, 11px);
+  padding: 2px 5px;
+  font-size: clamp(11px, 1.3vw, 14px);
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
@@ -546,7 +560,7 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: clamp(9px, 1.9cqh, 12px);
+  font-size: clamp(13px, 1.45vw, 18px);
   font-weight: 600;
   color: #fff;
   background: none;
@@ -560,7 +574,7 @@
 .referee-pos-jersey {
   max-width: 100%;
   min-width: 0;
-  font-size: clamp(15px, 2.6cqh, 24px);
+  font-size: clamp(22px, 2.6vw, 40px);
   color: #fff;
   font-weight: 700;
   line-height: 1;
@@ -574,7 +588,7 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: clamp(9px, 1.8cqh, 12px);
+  font-size: clamp(13px, 1.35vw, 18px);
   font-weight: 600;
   color: #fff;
   letter-spacing: 1px;
@@ -586,22 +600,23 @@
    full-screen mode. Switch to a compact card treatment before content clips. */
 @container (max-height: 430px) {
   .referee-court-pos {
-    padding: 3px;
-    gap: 1px;
+    padding: 4px;
+    gap: 2px;
   }
 
-  .referee-pos-label {
-    font-size: 9px;
+  .referee-pos-label,
+  .referee-pos-player {
+    font-size: 12px;
   }
 
   .referee-pos-jersey {
-    font-size: clamp(14px, 2.3cqh, 20px);
+    font-size: clamp(18px, 4cqh, 28px);
     gap: 1px;
   }
 
   .referee-libero-replaced-tag {
-    font-size: 8px;
-    padding: 1px 2px;
+    font-size: 11px;
+    padding: 1px 3px;
   }
 }
 
@@ -627,8 +642,11 @@
 
 .referee-court-controls {
   grid-row: 3;
-  width: 75%;
-  justify-self: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+  box-sizing: border-box;
   padding: 10px;
   background: linear-gradient(180deg, rgba(15,28,54,0.9), rgba(10,19,38,0.9));
   border: 1px solid rgba(148, 178, 216, 0.25);
@@ -1435,16 +1453,19 @@
 .referee-set-dots { gap: 6px; }
 .referee-set-dot { width: 32px; height: 32px; border: 2px solid rgba(255,255,255,.55); font-size: 14px; font-weight: 800; background: rgba(8,14,28,.75); box-shadow: inset 0 2px 5px rgba(0,0,0,.5); }
 
-.referee-courts { grid-template-columns: auto 40px auto; grid-template-rows: auto auto auto; align-content: center; padding: 10px 16px 8px; gap: 0; }
-.referee-court-header { width: 100%; justify-self: stretch; border-color: rgba(110,170,255,.16); }
-.referee-court-visual { width: calc((min(100cqw - 8px, 128cqh) / 2 - 26px) * 1.15); justify-self: center; height: clamp(190px,calc(100cqh - 218px),600px); }
+.referee-courts { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); grid-template-rows: auto minmax(300px, 1fr) auto; align-content: stretch; align-items: stretch; justify-items: stretch; padding: 12px 14px 10px; gap: 0; overflow: auto; }
+.referee-court-header,
+.referee-court-visual,
+.referee-court-controls { width: 100%; max-width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; box-sizing: border-box; }
+.referee-court-header { border-color: rgba(110,170,255,.16); }
+.referee-court-visual { height: 100%; min-height: clamp(280px, 42vh, 640px); justify-self: stretch; }
 .referee-court-container:first-of-type .referee-court-visual { border-right: none; border-radius: 8px 0 0 8px; }
 .referee-court-container:last-of-type .referee-court-visual { border-left: none; border-radius: 0 8px 8px 0; }
-.referee-court-controls { width: 100%; justify-self: stretch; padding: 8px 10px; border-color: rgba(110,170,255,.16); border-radius: 0 0 12px 12px; }
+.referee-court-controls { padding: 10px 12px; border-color: rgba(110,170,255,.16); border-radius: 0 0 12px 12px; }
 .referee-btn-group { gap: 6px; margin-bottom: 6px; }
-.referee-btn-group .referee-btn { padding: 7px; border-radius: 8px; font-size: 10px; }
-.referee-btn-point { font-size: 16px !important; padding: 10px !important; }
-.referee-rally-strip { position: relative; grid-column: 2; grid-row: 2; align-self: stretch; padding: 0; width: 40px; overflow: visible; }
+.referee-btn-group .referee-btn { padding: 8px; border-radius: 8px; font-size: 12px; }
+.referee-btn-point { font-size: 18px !important; padding: 12px !important; }
+.referee-rally-strip { position: relative; grid-column: 2; grid-row: 2; align-self: stretch; padding: 0; width: 100%; max-width: 100%; overflow: visible; }
 .referee-net-mesh { position: absolute; top: 9px; bottom: 9px; left: 50%; transform: translateX(-50%); width: 4px; background: #fdfdfd; border-radius: 2px; box-shadow: 0 0 6px rgba(0,0,0,.3); }
 .referee-net-post { position: absolute; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: #fdfdfd; border: 2px solid #cfd8e3; box-shadow: 0 2px 6px rgba(0,0,0,.4); z-index: 1; }
 .referee-net-post--top { top: 0; }.referee-net-post--bottom { bottom: 0; }
@@ -1454,8 +1475,14 @@
 @media (max-width: 900px) {
   .referee-side-panel { width: 140px; }
   .referee-score-display-val { font-size: 50px; }
-  .referee-court-grid { max-width: 280px; }
-  .referee-courts { grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); }
+  .referee-court-grid { max-width: none; }
+  .referee-courts { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); }
+  .referee-court-visual { min-height: 240px; }
+  .referee-main { overflow-x: auto; }
+  .referee-center { min-width: 520px; }
+  .referee-pos-label,
+  .referee-pos-player { font-size: 12px; }
+  .referee-pos-jersey { font-size: clamp(18px, 3.4vw, 28px); }
   .referee-roster-grid { grid-template-columns: 1fr; }
   .referee-lineup-setup { flex-direction: column; }
   .referee-toss-buttons { grid-template-columns: 1fr; }

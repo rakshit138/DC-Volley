@@ -465,8 +465,9 @@ export async function recordTimeout(gameCode, team) {
     setNumber: currentSet
   };
   
+  const startedAt = Date.now();
   set.timeouts[team].push({
-    time: Date.now(),
+    time: startedAt,
     score: {
       A: set.score?.A ?? 0,
       B: set.score?.B ?? 0
@@ -492,11 +493,12 @@ export async function recordTimeout(gameCode, team) {
 
   await updateDoc(gameRef, {
     sets,
+    currentTimeoutTeam: team,
     actionHistory: updatedActionHistory,
     matchSummary,
     updatedAt: serverTimestamp()
   });
-  return { ok: true };
+  return { ok: true, startedAt };
 }
 
 /**
@@ -952,11 +954,15 @@ export async function undoLastPoint(gameCode) {
       set.timeouts[lastAction.team].pop();
       sets[currentSet - 1] = set;
       
-      await updateDoc(gameRef, {
+      const timeoutUndo = {
         sets,
         actionHistory: updatedActionHistory,
         updatedAt: serverTimestamp()
-      });
+      };
+      if (gameData.currentTimeoutTeam === lastAction.team) {
+        timeoutUndo.currentTimeoutTeam = null;
+      }
+      await updateDoc(gameRef, timeoutUndo);
       
       return { ok: true, message: `Undone: Timeout for Team ${lastAction.team}` };
     }

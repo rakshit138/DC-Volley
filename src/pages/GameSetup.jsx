@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
 import { createGame } from '../services/gameService';
 import { saveGameAssets } from '../services/gameAssetsService';
-import { generateGameCode } from '../utils/generateCode';
+import { generateGameCode, generateScorerPasscode } from '../utils/generateCode';
+import ScorerPasscodeModal from '../components/ScorerPasscodeModal';
 import {
   saveRosterToLocalStorage,
   getSavedRosters,
@@ -28,6 +29,7 @@ import TeamLogoUpload from '../components/TeamLogoUpload';
 export default function GameSetup() {
   const { setGameCode } = useGame();
   const navigate = useNavigate();
+  const [passcodeReveal, setPasscodeReveal] = useState(null);
 
   // Match Information
   const [matchInfo, setMatchInfo] = useState({
@@ -654,7 +656,9 @@ export default function GameSetup() {
         },
         coachLineupsBySet: Object.keys(coachLineupsBySet).length ? coachLineupsBySet : undefined,
         coachLineupLockedA,
-        coachLineupLockedB
+        coachLineupLockedB,
+        scorerPasscode: generateScorerPasscode(),
+        currentTimeoutTeam: null
       };
 
       await createGame(code, gameData);
@@ -670,7 +674,7 @@ export default function GameSetup() {
         }
       }
       setGameCode(code);
-      navigate('/display-select');
+      setPasscodeReveal(gameData.scorerPasscode);
     } catch (err) {
       setError(err.message || 'Failed to create game');
       console.error('Error creating game:', err);
@@ -1849,6 +1853,16 @@ export default function GameSetup() {
           </div>
         )}
       </div>
+      {passcodeReveal ? (
+        <ScorerPasscodeModal
+          mode="reveal"
+          passcode={passcodeReveal}
+          onConfirm={() => {
+            setPasscodeReveal(null);
+            navigate('/display-select');
+          }}
+        />
+      ) : null}
     </div>
   );
 }

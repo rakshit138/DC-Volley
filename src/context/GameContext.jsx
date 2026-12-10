@@ -1,6 +1,17 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useCallback, useContext, useState, useEffect } from 'react';
 import { listenToGame } from '../services/gameService';
 import { listenToGameAssets, mergeGameWithAssets } from '../services/gameAssetsService';
+import { publishVolleyballGameData } from '../utils/displaySnapshot';
+
+const ACTIVE_GAME_KEY = 'dc-volley-active-game';
+
+function readStoredGameCode() {
+  try {
+    return sessionStorage.getItem(ACTIVE_GAME_KEY) || null;
+  } catch {
+    return null;
+  }
+}
 
 const GameContext = createContext();
 
@@ -13,7 +24,17 @@ export function useGame() {
 }
 
 export function GameProvider({ children }) {
-  const [gameCode, setGameCode] = useState(null);
+  const [gameCode, setGameCodeState] = useState(readStoredGameCode);
+  const setGameCode = useCallback((code) => {
+    const next = code ? String(code) : null;
+    try {
+      if (next) sessionStorage.setItem(ACTIVE_GAME_KEY, next);
+      else sessionStorage.removeItem(ACTIVE_GAME_KEY);
+    } catch (err) {
+      console.error('Unable to persist active game code:', err);
+    }
+    setGameCodeState(next);
+  }, []);
   const [gameData, setGameData] = useState(null);
   const [gameAssets, setGameAssets] = useState(null);
   const [role, setRole] = useState(null);
@@ -50,6 +71,10 @@ export function GameProvider({ children }) {
   }, [gameCode]);
 
   const mergedGameData = mergeGameWithAssets(gameData, gameAssets);
+
+  useEffect(() => {
+    if (mergedGameData) publishVolleyballGameData(mergedGameData);
+  }, [mergedGameData]);
 
   const value = {
     gameCode,

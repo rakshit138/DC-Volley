@@ -17,7 +17,7 @@ export default function DisplaySelect() {
         navigate(`/scoreboard${q}`);
         break;
       case 'referee':
-        navigate('/referee');
+        navigate(`/referee${q}`);
         break;
       case 'lineup':
         navigate(`/lineup${q}`);

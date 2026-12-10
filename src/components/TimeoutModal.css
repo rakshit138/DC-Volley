@@ -32,6 +32,10 @@
   margin: 20px 0;
 }
 
+.timeout-modal-timer.urgent {
+  color: #c62828;
+}
+
 .timeout-modal-score-label {
   font-size: 14px;
   color: #888;
