@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
+import TimeoutBanner from '../components/TimeoutBanner';
 import './Broadcast.css';
 
 function abbr(name) {
@@ -90,6 +91,7 @@ export default function Broadcast() {
         </div>
         <div className={`bc-timeout${timeoutTeam === 'B' ? ' on' : ''}`}>TIME OUT</div>
       </div>
+      <TimeoutBanner gameData={gameData} />
     </div>
   );
 }

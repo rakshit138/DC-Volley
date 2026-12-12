@@ -1,39 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './TimeoutModal.css';
-import { useTimeoutRemaining } from '../hooks/useTimeoutRemaining';
 
-export default function TimeoutModal({
-  open,
-  teamName,
-  startedAt = null,
-  scoreA,
-  scoreB,
-  teamAName,
-  teamBName,
-  onClose
-}) {
+export default function TimeoutModal({ open, teamName, scoreA, scoreB, teamAName, teamBName, onClose }) {
+  const [seconds, setSeconds] = useState(30);
   const onCloseRef = useRef(onClose);
-  const remaining = useTimeoutRemaining(open ? startedAt : null);
 
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
 
   useEffect(() => {
-    if (!open || remaining !== 0) return;
-    onCloseRef.current?.();
-  }, [open, remaining]);
+    if (!open) {
+      setSeconds(30);
+      return;
+    }
+    setSeconds(30);
+    const timeoutEnd = Date.now() + 30000;
+    const t = setInterval(() => {
+      const remainingMs = timeoutEnd - Date.now();
+      const remainingSec = Math.max(0, Math.floor((remainingMs + 999) / 1000));
+      setSeconds(remainingSec);
+      if (remainingSec <= 0) {
+        clearInterval(t);
+        onCloseRef.current?.();
+      }
+    }, 250);
+    return () => clearInterval(t);
+  }, [open]);
 
   if (!open) return null;
-
-  const seconds = remaining == null ? '–' : remaining;
-  const urgent = typeof remaining === 'number' && remaining <= 5;
 
   return (
     <div className="timeout-modal-overlay">
       <div className="timeout-modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="timeout-modal-team">{teamName} – TIMEOUT</div>
-        <div className={`timeout-modal-timer${urgent ? ' urgent' : ''}`}>{seconds}</div>
+        <div className="timeout-modal-timer">{seconds}</div>
         <div className="timeout-modal-score-label">Score at timeout</div>
         <div className="timeout-modal-scores">
           <div className="timeout-modal-team-score">

@@ -47,7 +47,6 @@ import {
 import { validateServeStart } from '../utils/liberoServe';
 import { SUBSTITUTION_LIMIT } from '../utils/matchRules';
 import TimeoutModal from '../components/TimeoutModal';
-import TimeoutBanner from '../components/TimeoutBanner';
 import ScorerPasscodeModal, { isScorerPasscode } from '../components/ScorerPasscodeModal';
 import SubModal from '../components/SubModal';
 import SanctionModal from '../components/SanctionModal';
@@ -260,7 +259,6 @@ function CourtGrid({ team, side, teamName, lineup, serving, liberoJerseys, liber
       {GRID_ORDER.map((pos) => {
         const jersey = padded[pos - 1];
         const isServer = serving === team && pos === 1;
-        const isFrontRow = pos === 2 || pos === 3 || pos === 4;
         const isLibero = jersey != null && liberoJerseys && liberoJerseys.has(String(jersey));
         const replacedJersey = isLibero
           ? getLiberoReplacementAt(replacements, jersey, pos)
@@ -268,7 +266,7 @@ function CourtGrid({ team, side, teamName, lineup, serving, liberoJerseys, liber
         return (
           <div
             key={pos}
-            className={`referee-court-pos ${isFrontRow ? 'front-row' : 'back-row'} ${isServer ? 'server' : ''} ${isLibero ? 'libero-on-court' : ''} ${replacedJersey ? 'has-libero-tag' : ''}`}
+            className={`referee-court-pos ${isServer ? 'server' : ''} ${isLibero ? 'libero-on-court' : ''}`}
           >
             <span className="referee-pos-label">{POS_LABELS[pos]}</span>
             <span className="referee-pos-player">{jersey != null ? teamAbbreviation(teamName) : '-'}</span>
@@ -2384,7 +2382,6 @@ export default function RefereePanel() {
       />
 
       <button type="button" className="referee-back-home" onClick={() => navigate('/display-select')}>← Back</button>
-      <TimeoutBanner gameData={gameData} />
     </div>
   );
 }

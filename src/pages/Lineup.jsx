@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
 import { SUBSTITUTION_LIMIT } from '../utils/matchRules';
+import TimeoutBanner from '../components/TimeoutBanner';
 import './Lineup.css';
 
 const POSITION_LABELS = ['P1-RB', 'P2-RF', 'P3-MF', 'P4-LF', 'P5-LB', 'P6-MB'];
@@ -292,6 +293,7 @@ export default function Lineup() {
 
       <div className="lineup-display-refresh">Auto-refreshes every 2 seconds to show live updates</div>
       <div className="lineup-display-footer">DC_Volley © 2025 | Digital Volleyball Scoresheet</div>
+      <TimeoutBanner gameData={gameData} />
     </div>
   );
 }
